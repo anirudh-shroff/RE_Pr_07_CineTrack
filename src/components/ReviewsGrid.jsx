@@ -34,24 +34,20 @@ const ReviewsGrid = ({ movies = [], deleteMovie }) => {
 
     return (
         <div>
-            {/* Header */}
             <div className="mb-8 flex flex-col items-center gap-1">
                 <h3 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">My Movie Reviews</h3>
                 <p className="text-sm text-gray-400 dark:text-gray-500">{movies.length} {movies.length === 1 ? 'film' : 'films'} logged</p>
             </div>
 
-            {/* Cards Grid */}
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {movies.map(mv => (
                     <div
                         key={mv.id}
                         className="group relative flex flex-col rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
                     >
-                        {/* Colored top accent bar based on rating */}
                         <div className={`h-1 w-full ${Number(mv.mv_rating) >= 4 ? 'bg-amber-400' : Number(mv.mv_rating) === 3 ? 'bg-sky-400' : 'bg-gray-300'}`} />
 
                         <div className="flex flex-col gap-3 p-5 flex-1">
-                            {/* Title row */}
                             <div className="flex items-start justify-between gap-2">
                                 <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">
                                     {mv.mv_title}
@@ -61,17 +57,14 @@ const ReviewsGrid = ({ movies = [], deleteMovie }) => {
                                 </span>
                             </div>
 
-                            {/* Director & year */}
                             <p className="text-sm text-gray-500 dark:text-gray-400">
                                 Directed by <span className="font-medium text-gray-700 dark:text-gray-300">{mv.mv_director}</span> · {mv.mv_year}
                             </p>
 
-                            {/* Stars */}
                             <div className="flex items-center gap-0.5 leading-none">
                                 {renderStars(mv.mv_rating)}
                             </div>
 
-                            {/* Meta pills */}
                             <div className="flex flex-wrap gap-2">
                                 <span className="rounded-full bg-gray-100 dark:bg-gray-700 px-3 py-1 text-xs font-medium text-gray-600 dark:text-gray-300">
                                     {getGenre(mv.mv_genre)}
@@ -84,13 +77,11 @@ const ReviewsGrid = ({ movies = [], deleteMovie }) => {
                                 </span>
                             </div>
 
-                            {/* Review text */}
                             <p className="text-sm leading-relaxed text-gray-500 dark:text-gray-400 line-clamp-3 flex-1">
                                 "{mv.mv_review}"
                             </p>
                         </div>
 
-                        {/* Card footer actions */}
                         <div className="flex items-center justify-end gap-1 border-t border-gray-100 dark:border-gray-700 px-5 py-3">
                             <Link
                                 to={`/update/${mv.id}`}
